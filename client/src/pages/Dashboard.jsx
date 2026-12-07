@@ -5,6 +5,7 @@ import api from "../api";
 export default function Dashboard() {
   const [topics, setTopics] = useState([]);
   const [title, setTitle] = useState("");
+  const [category, setCategory] = useState("DSA");
   const navigate = useNavigate();
 
   const load = async () => {
@@ -23,7 +24,7 @@ export default function Dashboard() {
   const addTopic = async (e) => {
     e.preventDefault();
     if (!title.trim()) return;
-    await api.post("/topics", { title });
+    await api.post("/topics", { title, category });
     setTitle("");
     load();
   };
@@ -52,13 +53,20 @@ export default function Dashboard() {
       <p>{doneCount} of {topics.length} topics done</p>
       <form onSubmit={addTopic}>
         <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="New topic, e.g. Linked Lists" />
+        <select value={category} onChange={(e) => setCategory(e.target.value)}>
+  <option>DSA</option>
+  <option>DBMS</option>
+  <option>OS</option>
+  <option>CN</option>
+  <option>HR</option>
+</select>
         <button type="submit">Add</button>
       </form>
       <ul>
         {topics.map((t) => (
           <li key={t._id}>
             <input type="checkbox" checked={t.done} onChange={() => toggle(t._id)} />
-            <span style={{ textDecoration: t.done ? "line-through" : "none" }}> {t.title} </span>
+            <span style={{ textDecoration: t.done ? "line-through" : "none" }}> <span style={{ textDecoration: t.done ? "line-through" : "none" }}> {t.title} ({t.category}) </span> </span>
             <button onClick={() => remove(t._id)}>x</button>
           </li>
         ))}
