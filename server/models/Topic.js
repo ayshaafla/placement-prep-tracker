@@ -5,7 +5,19 @@ const topicSchema = new mongoose.Schema({
   title: { type: String, required: true },
   category: { type: String, default: "DSA" },
   done: { type: Boolean, default: false },
-  doneAt: Date,
+  doneAt: Date,revisions: { type: Number, default: 0 },
+  lastRevised: Date,
+  notes: { type: String, default: "" },
+  code: { type: String, default: "" },
+  material: { type: String, default: "" },
+  entries: [{
+    title: String,
+    notes: { type: String, default: "" },
+    code: { type: String, default: "" },
+    material: { type: String, default: "" },
+    sticky: { type: String, default: "" },
+  }],
 }, { timestamps: true });
+
 
 module.exports = mongoose.model("Topic", topicSchema);
